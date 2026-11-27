@@ -17,5 +17,46 @@
 I've made this to put all my favourite movies and TV shows from my childhood all into one place.
 </p>
 
+body {
+    background-image: url("https://i.pinimg.com/736x/d5/25/13/d52513f9c541f20da2a5193231004ce7.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: "Pixelify Sans", monospace;
+}
+
+body::before {
+    content: "";
+    position: absolute;
+
+    background-image: url("https://64.media.tumblr.com/461a95cc19690589432cffd026b03a6d/4a5706615f11580c-2a/s75x75_c1/06e03473571aead504df5a7075ec0b4527f30b96.gifv");
+
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    width: 800px;
+    height: 100px;
+
+    top: 50px;
+    left: 60%;
+    transform: translateX(-50%);
+}
+
+html::after {
+    content: "";
+    position: absolute;
+
+    background-image: url("https://64.media.tumblr.com/7dbfe78961f0080537f665fce19e7650/cef5876a8f896014-64/s400x600/1da3cd2043b7ddfc0a1de8f6a96b07219cc5b6bb.gifv");
+
+    background-repeat: no-repeat;
+    background-size: 200px auto;
+
+    width: 300px;
+    height: 250px;
+
+    top: 320px;
+    right: 50px;
+}
 </body>
 </html>
