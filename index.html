@@ -63,7 +63,16 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     height: 10px;
     border-radius: 50% 0 50% 0;
     opacity: 0.8;
-}    
+} 
+      .sparkle {
+    width: 12px;
+    height: 12px;
+    background: white;
+    opacity: 0.9;
+    clip-path: polygon(...);
+    box-shadow: 0 0 8px white;
+}  
+
 </style>
     
 </head>
@@ -84,13 +93,14 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 function createParticle() {
     const particle = document.createElement("div");
 
-    const particleTypes = [
-        "petal",
-        "petal",
-        "leaf",
-        "leaf",
-        "leaf"
-    ];
+   const particleTypes = [
+    "petal",
+    "petal",
+    "petal",
+    "petal",
+    "sparkle",
+    "leaf"
+];
 
     const type =
         particleTypes[Math.floor(Math.random() * particleTypes.length)];
