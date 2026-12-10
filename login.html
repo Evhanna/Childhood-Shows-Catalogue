@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="icon" type="image/png" href="apple_.png">
+</head>
+<body>
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email" autocomplete="off">
+<input type="password" id="password" placeholder="Password" autocomplete="new-password">
+<button onclick="login()">Login</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
+  authDomain: "a-website-63996.firebaseapp.com",
+  projectId: "a-website-63996",
+  storageBucket: "a-website-63996.firebasestorage.app",
+  messagingSenderId: "806663195804",
+  appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
+};
+  
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.login = function () {
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  signInWithEmailAndPassword(auth, email, password)
+    .then(() => {
+      window.location.href = "index.html";
+    })
+    .catch((error) => {
+      alert(error.message);
+    });
+};
+
+window.onload = function() {
+  document.getElementById("email").value = "";
+  document.getElementById("password").value = "";
+};
+</script>
+  
+</body>
+</html>
