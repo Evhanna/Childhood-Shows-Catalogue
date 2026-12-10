@@ -87,33 +87,33 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
             "
         >
     </a>
-    <script>
+
+<script>
 function createParticle() {
-  const particle = document.createElement("img");
 
-if (type === "petal") {
-    particle.src = "petal.png";
-}
-else if (type === "leaf") {
-    particle.src = "leaf.png";
-}
-else if (type === "sparkle") {
-    particle.src = "sparkle.png";
-}
-
-particle.classList.add(type);
-
-   const particleTypes = [
-    "petal",
-    "petal",
-    "petal",
-    "petal",
-    "sparkle",
-    "leaf"
-];
+    const particleTypes = [
+        "petal",
+        "petal",
+        "petal",
+        "petal",
+        "sparkle",
+        "leaf"
+    ];
 
     const type =
         particleTypes[Math.floor(Math.random() * particleTypes.length)];
+
+    const particle = document.createElement("img");
+
+    if (type === "petal") {
+        particle.src = "petal.png";
+    }
+    else if (type === "leaf") {
+        particle.src = "leaf.png";
+    }
+    else if (type === "sparkle") {
+        particle.src = "sparkle.png";
+    }
 
     particle.classList.add(type);
 
@@ -122,11 +122,12 @@ particle.classList.add(type);
 
     let size;
 
-if (type === "sparkle") {
-    size = Math.random() * 6 + 4;  // tiny stars
-} else {
-    size = Math.random() * 10 + 8; // petals and leaves
-}
+    if (type === "sparkle") {
+        size = Math.random() * 6 + 4;
+    } else {
+        size = Math.random() * 10 + 8;
+    }
+
     particle.style.width = size + "px";
     particle.style.height = size + "px";
 
@@ -153,7 +154,6 @@ if (type === "sparkle") {
     animate();
 }
 
-// Create a new particles every 230 milliseconds
 setInterval(createParticle, 230);
 </script>
     
