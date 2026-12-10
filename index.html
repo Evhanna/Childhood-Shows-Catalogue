@@ -45,11 +45,9 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 /* Cherry blossom petals */
 .petal {
-    background: #ffb6c1;
     width: 14px;
     height: 10px;
-    border-radius: 55% 45% 55% 45%;
-    opacity: 0.9;
+
 
     box-shadow:
         inset 2px 2px 3px rgba(255,255,255,0.5),
@@ -91,7 +89,19 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     </a>
     <script>
 function createParticle() {
-    const particle = document.createElement("div");
+  const particle = document.createElement("img");
+
+if (type === "petal") {
+    particle.src = "petal.png";
+}
+else if (type === "leaf") {
+    particle.src = "leaf.png";
+}
+else if (type === "sparkle") {
+    particle.src = "sparkle.png";
+}
+
+particle.classList.add(type);
 
    const particleTypes = [
     "petal",
