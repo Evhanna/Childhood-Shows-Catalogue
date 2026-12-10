@@ -2,8 +2,41 @@
 <html>
 <head>
     <title>Open Door</title>
+
+     <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+   import { getAuth, onAuthStateChanged, signOut }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+          document.getElementById("logoutBtn").addEventListener("click", () => {
+  signOut(auth).then(() => {
+    window.location.href = "login.html";
+  });
+});
+          
+    const firebaseConfig = {
+      apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
+      authDomain: "a-website-63996.firebaseapp.com",
+      projectId: "a-website-63996",
+      storageBucket: "a-website-63996.firebasestorage.app",
+      messagingSenderId: "806663195804",
+      appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+    
 </head>
+    
 <body style="text-align:center; background-color:#2B4A2D;">
+      <button id="logoutBtn">Logout</button>
     <a href="Home.html">
         <img src="https://i.pinimg.com/1200x/1a/c2/4a/1ac24a4c43f571b8cf7ba777dce1969f.jpg"
              width="1200">
