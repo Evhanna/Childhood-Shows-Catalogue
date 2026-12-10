@@ -33,6 +33,24 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     });
   </script>
     
+    <style>
+.petal {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    z-index: 9999;
+
+    width: 12px;
+    height: 12px;
+    background: pink;
+
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+
+    opacity: 0.8;
+}
+</style>
+    
 </head>
     
 <body style="text-align:center; background-color:#0F2E10;">
@@ -40,5 +58,51 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         <img src="https://i.pinimg.com/1200x/1a/c2/4a/1ac24a4c43f571b8cf7ba777dce1969f.jpg"
              width="1400">
     </a>
+    
+    <script>
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+
+    let x = Math.random() * window.innerWidth;
+    let y = -20;
+
+    const speed = Math.random() * 2 + 1;
+    let angle = Math.random() * Math.PI * 2;
+
+    // random sizes
+    const size = Math.random() * 10 + 8;
+    petal.style.width = size + "px";
+    petal.style.height = size + "px";
+
+    petal.style.left = x + "px";
+
+    document.body.appendChild(petal);
+
+    function animate() {
+        y += speed;
+
+        // side-to-side drifting
+        x += Math.sin(angle) * 1.5;
+        angle += 0.03;
+
+        // spinning
+        petal.style.transform =
+            `translate(${x}px, ${y}px) rotate(${angle * 25}deg)`;
+
+        if (y < window.innerHeight + 50) {
+            requestAnimationFrame(animate);
+        } else {
+            petal.remove();
+        }
+    }
+
+    animate();
+}
+
+// Create a new petal every 300 milliseconds
+setInterval(createPetal, 300);
+</script>
+    
 </body>
 </html>
