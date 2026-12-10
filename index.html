@@ -78,48 +78,55 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         >
     </a>
     <script>
-function createPetal() {
-    const petal = document.createElement("div");
-    petal.classList.add("petal");
+function createParticle() {
+    const particle = document.createElement("div");
+
+    const particleTypes = [
+        "petal",
+        "petal",
+        "petal",
+        "petal",
+        "sparkle",
+        "leaf"
+    ];
+
+    const type =
+        particleTypes[Math.floor(Math.random() * particleTypes.length)];
+
+    particle.classList.add(type);
 
     let x = Math.random() * window.innerWidth;
     let y = -20;
 
-    const speed = Math.random() * 2 + 1;
-    let angle = Math.random() * Math.PI * 2;
-
-    // random sizes
     const size = Math.random() * 10 + 8;
-    petal.style.width = size + "px";
-    petal.style.height = size + "px";
+    particle.style.width = size + "px";
+    particle.style.height = size + "px";
 
-    petal.style.left = x + "px";
+    document.body.appendChild(particle);
 
-    document.body.appendChild(petal);
+    const speed = Math.random() * 1.5 + 0.5;
+    let angle = Math.random() * Math.PI * 2;
 
     function animate() {
         y += speed;
-
-        // side-to-side drifting
         x += Math.sin(angle) * 1.5;
         angle += 0.03;
 
-        // spinning
-        petal.style.transform =
+        particle.style.transform =
             `translate(${x}px, ${y}px) rotate(${angle * 25}deg)`;
 
         if (y < window.innerHeight + 50) {
             requestAnimationFrame(animate);
         } else {
-            petal.remove();
+            particle.remove();
         }
     }
 
     animate();
 }
 
-// Create a new petal every 230 milliseconds
-setInterval(createPetal, 230);
+// Create a new particles every 230 milliseconds
+setInterval(createParticle, 230);
 </script>
     
 </body>
