@@ -34,19 +34,31 @@ from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
   </script>
     
     <style>
-.petal {
+.petal,
+.sparkle,
+.leaf {
     position: fixed;
     top: -20px;
     pointer-events: none;
     z-index: 9999;
+}
 
-    width: 12px;
-    height: 12px;
-    background: #3F5A17;
+.petal {
+    background: #ffb6c1;
+    border-radius: 55% 45% 55% 45%;
+    opacity: 0.9;
+}
 
-    border-radius: 50% 50% 50% 0;
-    transform: rotate(45deg);
+.sparkle {
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px white;
+    opacity: 0.8;
+}
 
+.leaf {
+    background: #90ee90;
+    border-radius: 50% 0 50% 0;
     opacity: 0.8;
 }
 </style>
