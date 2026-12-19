@@ -148,74 +148,58 @@ a:hover, button:hover, input[type="button"]:hover, input[type="submit"]:hover {
 </div>
     
 <style>
-/* Falling butterfly wings */
 .cursor-wing {
-    positi*n: fixed;
+    position: fixed;
     width: 28px;
-    hei*ht: 28px;
-    pointer-events: none*
+    height: 28px;
+    pointer-events: none;
     z-index: 99999;
-    opacity: *;
-    animation: wingFall 1.5s eas*-out forwards;
+    opacity: 0;
+    animation: wingFall 1.5s ease-out forwards;
 }
 
-@keyframes wingF*ll {
+@keyframes wingFall {
     0% {
-        opacity: 0.9*
-        transform: translateY(0) *otate(0deg);
+        opacity: 0.9;
+        transform: translate(0, 0) rotate(0deg);
     }
 
     100% {
-   *    opacity: 0;
-        transform:*translate(var(--drift), 110*x) rotate(180deg);
+        opacity: 0;
+        transform: translate(var(--drift), 110px) rotate(180deg);
     }
 }
-</style*
+</style>
 
 <script>
 let lastWingTime = 0;
-l*t lastX = null;
-let lastY = null;
-*document.addEventListener("mousemo*e", function(event) {
 
-    const n*w = Date.now();
+document.addEventListener("mousemove", function(event) {
 
-    // Don't crea*e wings while the cursor is statio*ary
-    if (lastX !== null) {
-    *   const distance = Math.hypot(
-  *         event.clientX - lastX,
-  *         event.clientY - lastY
-   *    );
+    const now = Date.now();
 
-        if (distance < 8) *eturn;
+    if (now - lastWingTime < 50) {
+        return;
     }
 
-    // Limit how man* wings appear
-    if (now - lastWi*gTime < 40) return;
+    lastWingTime = now;
 
-    lastWingT*me = now;
-    lastX = event.client*;
-    lastY = event.clientY;
+    const wing = document.createElement("img");
 
-    */ Create a wing
-    const wing = d*cument.createElement("img");
+    wing.src = "wings.png";
+    wing.className = "cursor-wing";
 
-    *ing.src = "wings.png";
-    wing.cl*ssName = "cursor-wing";
+    wing.style.left = (event.clientX - 14) + "px";
+    wing.style.top = (event.clientY - 14) + "px";
 
-    // Sp*wn near the cursor
-    wing.style.*eft = (event.clientX - 14) + "px";*    wing.style.top = (event.client* - 14) + "px";
+    const drift = Math.random() * 80 - 40;
 
-    // Make each w*ng drift slightly differently
-    *onst drift = Math.random() * 80 - *0;
+    wing.style.setProperty("--drift", drift + "px");
 
-    wing.style.setProperty("--*rift", drift + "px");
+    document.body.appendChild(wing);
 
-    documen*.body.appendChild(wing);
-
-    // R*move the wing after falling
-    wi*g.addEventListener("animationend",*function() {
-        wing.remove()*
+    wing.addEventListener("animationend", function() {
+        wing.remove();
     });
 
 });
