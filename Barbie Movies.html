@@ -6,7 +6,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
-      <style>
+    
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
+    authDomain: "a-website-63996.firebaseapp.com",
+    projectId: "a-website-63996",
+    storageBucket: "a-website-63996.firebasestorage.app",
+    messagingSenderId: "806663195804",
+    appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.replace("login.html");
+    }
+});
+</script>
+    
+    <style>
        body {
     background-image: url("https://i.pinimg.com/1200x/40/9f/7f/409f7f214e7befe59c1f1df9729e2f3e.jpg");
     background-size: cover;
