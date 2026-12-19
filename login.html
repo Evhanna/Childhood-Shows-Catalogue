@@ -3,6 +3,19 @@
 <head>
   <title>Login</title>
   <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+
+/* Normal bunny cursor */
+html, body, body * {
+    cursor: url("bunny_cursor_64x64.cur") 18 22, auto !important;
+}
+/* Bunny cursor when hovering over links or buttons */
+a:hover, button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+    cursor: url("hover_bunny_cursor2.cur") 32 22, pointer !important;
+}
+</style>
+  
 </head>
 <body>
 
@@ -49,6 +62,105 @@ window.onload = function() {
   document.getElementById("email").value = "";
   document.getElementById("password").value = "";
 };
+</script>   
+
+    <style>
+.cursor-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    user-select: none;
+}
+
+.pink-sparkle {
+    color: #D99CA3;
+    font-size: 16px;
+    text-shadow:
+        0 0 5px #ffb6d9,
+        0 0 10px #ff69b4;
+}
+</style>
+
+<script>
+let lastSparkle = 0;
+let lastWing = 0;
+
+function createParticle(x, y, type) {
+
+    let particle;
+
+    if (type === "wing") {
+        particle = document.createElement("img");
+        particle.src = "wings.png";
+        particle.style.width = "30px";
+        particle.style.height = "30px";
+    } else {
+        particle = document.createElement("span");
+        particle.textContent = Math.random() > 0.5 ? "✦" : "✧";
+        particle.className = "pink-sparkle";
+    }
+
+    particle.classList.add("cursor-particle");
+
+    particle.style.left = x + "px";
+    particle.style.top = y + "px";
+
+    document.body.appendChild(particle);
+
+    const drift = Math.random() * 70 - 35;
+    const fall = Math.random() * 60 + 70;
+    const rotation = Math.random() * 180 - 90;
+
+    const animation = particle.animate(
+        [
+            {
+                opacity: 1,
+                transform: "translate(0px, 0px) rotate(0deg)"
+            },
+            {
+                opacity: 0,
+                transform: `translate(${drift}px, ${fall}px) rotate(${rotation}deg)`
+            }
+        ],
+        {
+            duration: type === "wing" ? 1800 : 900,
+            easing: "ease-out",
+            fill: "forwards"
+        }
+    );
+
+    animation.finished.then(() => {
+        particle.remove();
+    });
+}
+
+document.addEventListener("mousemove", function(event) {
+
+    const now = Date.now();
+
+    if (now - lastSparkle > 35) {
+
+        createParticle(
+            event.clientX - 8,
+            event.clientY - 8,
+            "sparkle"
+        );
+
+        lastSparkle = now;
+    }
+
+    if (now - lastWing > 130) {
+
+        createParticle(
+            event.clientX - 15,
+            event.clientY - 15,
+            "wing"
+        );
+
+        lastWing = now;
+    }
+
+});
 </script>
   
 </body>
