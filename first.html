@@ -6,7 +6,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
-      <style>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
+    authDomain: "a-website-63996.firebaseapp.com",
+    projectId: "a-website-63996",
+    storageBucket: "a-website-63996.firebasestorage.app",
+    messagingSenderId: "806663195804",
+    appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+onAuthStateChanged(auth, (user) => {
+    if (!user) {
+        window.location.replace("login.html");
+    }
+});
+</script>
+    
+    <style>
        body {
     background-image: url("https://th.bing.com/th/id/R.06695c1b1388a6d5ea39bb692ab72ec4?rik=%2bPE8UanlbOzTHw&riu=http%3a%2f%2f4.bp.blogspot.com%2f-i9x5UpLNfEQ%2fT2QTC7tgnqI%2fAAAAAAAAC0A%2fHNyBqCinUxo%2fs1600%2f127783%2b-%2babsurd_res%2bartist%2bsomepony%2blibrary%2btwilight_sparkle%27s_house%2bvector%2bwallpaper.png&ehk=4rZP1QznZE%2fnj1gKWLYwC5vXQ621TYik7zstMfKm%2fyc%3d&risl=&pid=ImgRaw&r=0");
     background-size: cover;
