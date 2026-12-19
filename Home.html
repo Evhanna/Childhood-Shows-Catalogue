@@ -147,7 +147,79 @@ a:hover, button:hover, input[type="button"]:hover, input[type="submit"]:hover {
 </p>
 </div>
     
+<style>
+/* Falling butterfly wings */
+.cursor-wing {
+    positi*n: fixed;
+    width: 28px;
+    hei*ht: 28px;
+    pointer-events: none*
+    z-index: 99999;
+    opacity: *;
+    animation: wingFall 1.5s eas*-out forwards;
+}
 
+@keyframes wingF*ll {
+    0% {
+        opacity: 0.9*
+        transform: translateY(0) *otate(0deg);
+    }
+
+    100% {
+   *    opacity: 0;
+        transform:*translate(var(--drift), 110*x) rotate(180deg);
+    }
+}
+</style*
+
+<script>
+let lastWingTime = 0;
+l*t lastX = null;
+let lastY = null;
+*document.addEventListener("mousemo*e", function(event) {
+
+    const n*w = Date.now();
+
+    // Don't crea*e wings while the cursor is statio*ary
+    if (lastX !== null) {
+    *   const distance = Math.hypot(
+  *         event.clientX - lastX,
+  *         event.clientY - lastY
+   *    );
+
+        if (distance < 8) *eturn;
+    }
+
+    // Limit how man* wings appear
+    if (now - lastWi*gTime < 40) return;
+
+    lastWingT*me = now;
+    lastX = event.client*;
+    lastY = event.clientY;
+
+    */ Create a wing
+    const wing = d*cument.createElement("img");
+
+    *ing.src = "wings.png";
+    wing.cl*ssName = "cursor-wing";
+
+    // Sp*wn near the cursor
+    wing.style.*eft = (event.clientX - 14) + "px";*    wing.style.top = (event.client* - 14) + "px";
+
+    // Make each w*ng drift slightly differently
+    *onst drift = Math.random() * 80 - *0;
+
+    wing.style.setProperty("--*rift", drift + "px");
+
+    documen*.body.appendChild(wing);
+
+    // R*move the wing after falling
+    wi*g.addEventListener("animationend",*function() {
+        wing.remove()*
+    });
+
+});
+</script>
     
 </body>
 </html>
