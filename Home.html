@@ -7,35 +7,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
    
-     <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-   import { getAuth, onAuthStateChanged, signOut }
-from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+  <script type="module">
 
-          document.getElementById("logoutBtn").addEventListener("click", () => {
-  signOut(auth).then(() => {
-    window.location.href = "login.html";
-  });
-});
-          
-    const firebaseConfig = {
-      apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
-      authDomain: "a-website-63996.firebaseapp.com",
-      projectId: "a-website-63996",
-      storageBucket: "a-website-63996.firebasestorage.app",
-      messagingSenderId: "806663195804",
-      appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
-    };
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    onAuthStateChanged(auth, (user) => {
-      if (!user) {
+const firebaseConfig = {
+    apiKey: "AIzaSyB6fwmXkULWKQ5PJKymNbc0rN2Mrh6sAtE",
+    authDomain: "a-website-63996.firebaseapp.com",
+    projectId: "a-website-63996",
+    storageBucket: "a-website-63996.firebasestorage.app",
+    messagingSenderId: "806663195804",
+    appId: "1:806663195804:web:1cd8444646b3c3bb80f159"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Check whether the user is logged in
+onAuthStateChanged(auth, (user) => {
+
+    if (!user) {
         window.location.href = "login.html";
-      }
-    });
-  </script>
+    }
+
+});
+
+// Logout button
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+
+    try {
+        await signOut(auth);
+        window.location.href = "login.html";
+    } catch (error) {
+        console.error("Logout failed:", error);
+    }
+
+});
+
+</script>
+
     
     <style>
        body {
@@ -104,19 +121,11 @@ a:hover, button:hover, input[type="button"]:hover, input[type="submit"]:hover {
     cursor: url("hover_bunny_cursor2.cur") 32 22, pointer !important;
 }
 </style>
-
-     <style> 
-   body {font-family: "Comfortaa", sans-serif;
-        } 
-#logoutBtn {
-  position: fixed;
-  top: 10px;
-  right: 10px;
-}
-   </style>
     
 </head>
 <body>
+
+    <button id="logoutBtn">Logout</button>
     
 <nav>
     <a href="Home.html">Home</a>
